@@ -1,0 +1,15 @@
+---
+- name: set context
+  hosts: web
+  tasks: 
+    - name: create file
+      file: 
+        path: /tmp/samba_file
+        owner: ansible-user
+        mode: '0640'
+        state: touch
+    - name: selinux config
+      file: 
+        path: /tmp/samba_file
+        setype: samba_share_t
+        

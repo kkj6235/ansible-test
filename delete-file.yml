@@ -1,0 +1,9 @@
+---
+- name:
+  hosts: web    
+  tasks:
+  - name: delete file
+    file:
+      path: /tmp/samba_file
+      state: absent
+   

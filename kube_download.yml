@@ -1,0 +1,15 @@
+---
+- name: kube_download
+  hosts: web
+  # gather_facts: no
+  tasks:
+    - name: kubectl download
+      get_url:
+        url: https://dl.k8s.io/release/v1.33.0/bin/linux/amd64/kubectl
+        dest: /usr/local/bin/kubectl
+
+    - name: docker repository file download
+      get_url:
+        url: https://download.docker.com/linux/centos/docker-ce.repo
+        dest: /etc/yum.repos.d/docker-ce.repo
+

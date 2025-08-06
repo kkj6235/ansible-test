@@ -1,0 +1,115 @@
+---
+# tasks file for kubernetes
+- name: create user
+  user: 
+    name: "{{ username }}"
+    uid: 2000
+    state: present
+
+- name: create directory
+  ansible.builtin.file:
+    path: /home/{{ username }}/.kube
+    state: directory
+
+- name: install httpd
+  yum:
+    name: httpd
+    state: latest
+
+- name: copy index.html
+  copy:
+    src: index.html
+    dest: /var/www/html/
+
+- name: Get stats of a file
+  ansible.builtin.stat:
+    path: /var/www/html/index.html
+  register: indexcheck
+
+- name: enable service
+  service:
+    name: httpd
+    state: started
+    enabled: yes   
+  when: indexcheck.stat.exists
+
+- name: Disable SELinux
+  ansible.posix.selinux:
+    state: permissive
+
+- name: kubectl download
+  get_url:
+    url: https://dl.k8s.io/release/v1.33.0/bin/linux/amd64/kubectl
+    dest: /usr/local/bin/kubectl
+
+- name: docker repository file download
+  get_url:
+    url: https://download.docker.com/linux/centos/docker-ce.repo
+    dest: /etc/yum.repos.d/docker-ce.repo
+
+- name: Load required kernel modules
+  community.general.modprobe:
+    name: "{{item}}"
+    state: present
+    persistent: present
+  loop:
+    - br_netfilter
+    - overlay
+
+- name: Configure sysctl for Kubernetes networking
+  ansible.posix.sysctl:
+    name: "{{ item }}"
+    value: '1'
+    state: present
+    sysctl_set: true
+    reload: yes
+    sysctl_file: /etc/sysctl.d/kubernetes.conf
+  loop:
+    - net.bridge.bridge-nf-call-ip6tables
+    - net.bridge.bridge-nf-call-iptables
+    - net.ipv4.ip_forward
+
+- name: Set SELinux to permissive
+  ansible.posix.selinux:
+    policy: targeted
+    state: permissive
+
+- name: Disable and stop firewalld
+  ansible.builtin.service:
+    name: firewalld
+    state: stopped
+    enabled: false
+
+- name: Disable swap at runtime
+  shell: swapoff -a
+  when: ansible_swaptotal_mb > 0
+
+- name: swapoff on fstab
+  mount: 
+    name: none
+    fstype: swap
+    state: absent
+
+- name: Add Kubernetes yum repository
+  ansible.builtin.yum_repository:
+    name: kubernetes
+    description: Kubernetes v1.34
+    baseurl: https://pkgs.k8s.io/core:/stable:/v1.34/rpm/
+    enabled: yes
+    gpgcheck: yes
+    gpgkey: https://pkgs.k8s.io/core:/stable:/v1.34/rpm/repodata/repomd.xml.key
+
+
+- name: Install kubelet, kubeadm, kubectl
+  ansible.builtin.yum:
+    name:
+      - kubelet
+      - kubeadm
+      - kubectl
+    state: present
+
+
+    
+
+
+

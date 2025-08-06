@@ -1,0 +1,11 @@
+---
+- name:
+  hosts: web
+  gather_facts: no
+  tasks:
+  - name: block add
+    blockinfile:
+      block: |
+        hello world
+        itworks 
+      path: /var/www/html/index.html

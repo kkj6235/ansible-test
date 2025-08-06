@@ -1,0 +1,11 @@
+---
+- name: template test
+  hosts: web
+  # gather_facts: no
+  tasks:
+    - name: copy template config
+      template:
+        src: config.j2
+        dest: /tmp/test.conf
+
+

@@ -1,0 +1,12 @@
+---
+- name: test play2
+  hosts: servera
+  gather_facts: yes
+  tasks:
+    # - name: download index.html
+    #   get_url:
+    #     url: http://172.16.0.203
+    #     dest: /tmp
+    - name: debugging facts
+      debug:
+        var: ansible_facts

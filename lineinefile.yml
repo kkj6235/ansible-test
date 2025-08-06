@@ -1,0 +1,9 @@
+---
+- name: lineinfile test
+  hosts: web
+  tasks:
+    - name: add new line
+      lineinfile: 
+        line: '1.1.1.1 test.dom'
+        path: /etc/hosts
+        state: absent

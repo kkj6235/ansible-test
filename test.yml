@@ -1,0 +1,53 @@
+---
+- name: test play
+  hosts: web
+  gather_facts: yes
+  roles:
+    - kubernetes
+  # vars:
+  #   username: kube-user
+  # tasks:
+  #   - name: Get stats of a file
+  #     ansible.builtin.stat:
+  #       path: /var/www/html/index.html
+  #     register: indexcheck
+  #   - name : debug
+  #     debug:
+  #       msg: "the file is exist: {{ indexcheck.stat.exists }}"
+  #   - name: enable service
+  #     service:
+  #       name: httpd
+  #       state: started
+  #       enabled: yes
+  #     when: indexcheck.stat.exists
+  #   - name: Disable SELinux
+  #     ansible.posix.selinux:
+  #       state: permissive
+
+
+  #   - name: create user
+  #     user: 
+  #       name: "{{ username }}"
+  #       uid: 2000
+  #       state: present
+  #   - name: create directory
+  #     ansible.builtin.file:
+  #       path: /home/{{ username }}/.kube
+  #       state: directory
+ 
+  #   - name: install httpd
+  #     yum:
+  #       name: httpd
+  #       state: latest
+  #   - name : enable service
+  #     service:
+  #       name: httpd
+  #       state: started
+  #       enabled: yes
+
+  #   - name: copy index.html
+  #     copy:
+  #       src: index.html
+  #       dest: /var/www/html/
+
+

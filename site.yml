@@ -1,0 +1,9 @@
+---
+- name: test play
+  hosts: web
+  tasks: 
+    - name: create new user
+      user:
+        name: user
+        uid: 2000
+        state: present
